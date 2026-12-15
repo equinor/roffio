@@ -334,13 +334,13 @@ def write(filelike, values, roff_format=Format.BINARY):
     if set(metadata_values["version"].keys()) != {"major", "minor"}:
         raise ValueError(
             "No additional fields in the version tag is permitted, "
-            f"found {values['filedata']['version'].keys()}"
+            f"found {set(metadata_values['version'].keys())}"
         )
 
     if metadata_values["filedata"]["byteswaptest"] != 1:
         raise ValueError(
             "It is not possible to set the byteswaptest value in roffio.write"
-            f", found value {values['filedata']['byteswaptest']}."
+            f", found value {metadata_values['filedata']['byteswaptest']}."
             "\nUse the endianness parameter to set endianness."
         )
 
