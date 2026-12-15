@@ -12,4 +12,6 @@ tag_contents = st.dictionaries(
         keys,
     ),
 )
-roff_data = st.dictionaries(keys, tag_contents)
+# These tags are managed by roffio.write and cannot be given arbitrary contents.
+metadata_tags = {"version", "filedata", "eof"}
+roff_data = st.dictionaries(keys.filter(lambda k: k not in metadata_tags), tag_contents)
