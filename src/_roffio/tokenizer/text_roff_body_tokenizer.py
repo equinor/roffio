@@ -76,8 +76,8 @@ class TextRoffBodyTokenizer(AbstractRoffBodyTokenizer):
         read_char = self.stream.read(1)
         if read_char == '"':
             literal_start = self.stream.tell()
+            literal_end = literal_start
             read_char = self.stream.read(1)
-            literal_end = self.stream.tell()
             while read_char and read_char != '"':
                 literal_end = self.stream.tell()
                 read_char = self.stream.read(1)
