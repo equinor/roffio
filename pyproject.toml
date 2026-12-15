@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "RoffIO"
+authors = [{ name = "Equinor", email = "fg_sib-scout@equinor.com" }]
+description = "A (lazy) parser and writer for the Roxar Open File Format (ROFF)."
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "LGPL-3.0-or-later"
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = ["numpy"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+
+[project.urls]
+Homepage = "https://github.com/equinor/roffio"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools_scm]
