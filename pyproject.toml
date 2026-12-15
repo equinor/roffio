@@ -28,3 +28,16 @@ Homepage = "https://github.com/equinor/roffio"
 where = ["src"]
 
 [tool.setuptools_scm]
+
+[dependency-groups]
+test = ["pytest", "hypothesis"]
+style = ["pre-commit"]
+dev = [{ include-group = "test" }, { include-group = "style" }]
+
+[tool.uv]
+fork-strategy = "requires-python"
+exclude-newer = "7 days"
+
+[tool.pytest.ini_options]
+addopts = "-ra --durations=5"
+testpaths = ["tests"]

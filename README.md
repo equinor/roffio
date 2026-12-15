@@ -79,7 +79,9 @@ Then `values["tagname"]` will be the list `[{"keyname": 1.0}, {"keyname": 2.0}]`
 
 ## testing
 
-    pytest
+Dependencies are managed with [uv](https://docs.astral.sh/uv/) and pinned in `uv.lock`.
+
+    uv run --group test pytest
 
 The ROFF ascii format
 ---------------------
