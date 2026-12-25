@@ -11,7 +11,7 @@ class AbstractRoffBodyTokenizer(ABC):
     file contents, and raises TokenizationError as any other tokenizer.
 
     This is an abstract class which doesn't implement the specifics of
-    delimiters and values. The documentation use ascii delimiters and values for
+    delimiters and values. The documentation uses ascii delimiters and values for
     simplicity, but it is up to the implementing class how these are actually
     represented.
 
@@ -44,7 +44,7 @@ class AbstractRoffBodyTokenizer(ABC):
 
     def tokenize_tag_group(self):
         """
-        Tokenize an binary tag group, yields
+        Tokenize a binary tag group, yields
         [
             Token(TokenKind.TAG),
             tokenize_tag_key("bool a 1")
@@ -59,7 +59,7 @@ class AbstractRoffBodyTokenizer(ABC):
 
     def tokenize_array_tagkey(self):
         """
-        Tokenize a array tagkey, yields
+        Tokenize an array tagkey, yields
         [
           Token(TokenKind.ARRAY,0, 5),
           Token(TokenKind.INT, 6, 9),
