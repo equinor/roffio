@@ -36,7 +36,7 @@ class EndiannessHandler:
             tagkeys = dict(list(tag[1]))
             if "byteswaptest" not in tagkeys:
                 raise RoffFormatError(
-                    "Roff file tag filedata is missing byteswapttest tagkey."
+                    "Roff file tag filedata is missing byteswaptest tagkey."
                 )
 
             self.found_byteswaptest = True
