@@ -100,7 +100,7 @@ def write_binary_string(stream, string):
             "cannot contain zero-character in binary roff-format.\n"
             f"Found {string}"
         )
-    stream.write(string.encode("ascii"))
+    stream.write(string.encode("utf-8"))
     stream.write(b"\0")
 
 
