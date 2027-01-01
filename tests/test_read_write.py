@@ -10,6 +10,24 @@ import roffio
 from .generators.roff_tag_data import roff_data
 
 
+def test_non_ascii_binary_strings():
+    stream = io.BytesIO()
+    roffio.write(stream, {"måling": {"område": "Øst", "codeNames": ["øæå", "北"]}})
+    stream.seek(0)
+    parameter = roffio.read(stream)["måling"]
+    assert parameter["område"] == "Øst"
+    assert list(parameter["codeNames"]) == ["øæå", "北"]
+
+
+def test_single_byte_character_in_binary_string():
+    stream = io.BytesIO()
+    roffio.write(stream, {"parameter": {"name": "abc", "count": 2}})
+    payload = stream.getvalue().replace(b"abc\0", b"\xf8\xe6\xe5\0")
+    parameter = roffio.read(io.BytesIO(payload))["parameter"]
+    assert parameter["name"] == "øæå"
+    assert parameter["count"] == 2
+
+
 def test_write_adds_metadata():
     f = io.BytesIO()
     roffio.write(f, {})

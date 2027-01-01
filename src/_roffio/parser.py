@@ -28,6 +28,17 @@ def as_ascii(bytelike):
     return bytelike
 
 
+def as_text(value):
+    """Decode binary strings, keeping text tokens unchanged."""
+    if not hasattr(value, "decode"):
+        return value
+    try:
+        return value.decode("utf-8")
+    except UnicodeDecodeError:
+        # Older files can contain single-byte Norwegian characters.
+        return value.decode("latin-1")
+
+
 class ParsingException(Exception):
     """
     Raised by the parser if the list of tokens is not of the expected section,
@@ -87,7 +98,7 @@ def parse_name(tokens, stream):
     if token.kind != TokenKind.NAME:
         raise RoffTypeError(f"Expected name at {token.start} found {token.kind}")
 
-    yield as_ascii(token.get_value(stream))
+    yield as_text(token.get_value(stream))
 
 
 # Map from endianness and token kind to numpy dtype
@@ -198,7 +209,7 @@ class RoffTagKeyParser:
                 f"Expected string literal at {token.start} found {token.kind}"
             )
 
-        yield as_ascii(token.get_value(self.stream))
+        yield as_text(token.get_value(self.stream))
 
     def parse_value(self, typ):
         """
