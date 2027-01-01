@@ -73,6 +73,19 @@ values = roffio.read("my/file.roff")
 Then `values["tagname"]` will be the list `[{"keyname": 1.0}, {"keyname": 2.0}]`.
 
 
+### Handling errors
+
+Catch exceptions directly from `roffio`. For example, a missing ROFF header
+raises `roffio.TokenizationError`. A stream opened in the wrong mode raises
+`roffio.WrongFileModeError`.
+
+Parsing may raise `roffio.ParsingException`, `roffio.RoffSyntaxError` or
+`roffio.RoffTypeError`. Invalid file metadata raises `roffio.RoffFormatError`.
+When using `lazy_read`, include iteration in the `try` block. Values that
+violate format restrictions, such as a null character in a binary string,
+can raise `roffio.RoffWriteError` during writing.
+
+
 ## building
 
     pip install .

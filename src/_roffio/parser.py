@@ -149,13 +149,22 @@ class RoffTagKeyParser:
         :param dtype: The numpy dtype of the numeric value.
         """
         num_token = next(self.tokens)
+        if num_token.kind == TokenKind.STRING_LITERAL:
+            raise RoffTypeError(
+                f"Expected boolean value at {num_token.start} found string literal"
+            )
         val_str = num_token.get_value(self.stream)
         if len(val_str) != 1:
             raise RoffSyntaxError(f"too long boolean value, found: {val_str}")
         if self.roffparser.is_binary_file:
             value = int.from_bytes(val_str, self.roffparser.endianness)
         else:
-            value = int(as_ascii(val_str))
+            try:
+                value = int(as_ascii(val_str))
+            except ValueError as err:
+                raise RoffSyntaxError(
+                    f"Could not parse boolean value {val_str}"
+                ) from err
 
         if value == 1:
             yield True
@@ -174,6 +183,8 @@ class RoffTagKeyParser:
         if num_token.kind == TokenKind.NUMERIC_VALUE:
             try:
                 yield dtype(num_token.get_value(self.stream))
+            except OverflowError as err:
+                raise RoffTypeError(f"Value out of range for {dtype}") from err
             except ValueError as err:
                 raise RoffSyntaxError(f"Could not parse {dtype} got {err}") from err
         elif num_token.kind == TokenKind.BINARY_NUMERIC_VALUE:
